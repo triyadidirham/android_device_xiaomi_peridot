@@ -275,5 +275,12 @@ on post-fs-data
     chmod 0664 /sys/class/qcom-battery/bypass_charging_enable
     chown system system /sys/class/qcom-battery/bypass_charging_mode
     chmod 0664 /sys/class/qcom-battery/bypass_charging_mode
+    # Fallback for sysfs attributes present at post-fs-data; ueventd owns recreation.
+    chown system system /sys/class/qcom-battery/charge_control_en
+    chmod 0660 /sys/class/qcom-battery/charge_control_en
+    chown system system /sys/class/power_supply/battery/charge_control_start_threshold
+    chmod 0660 /sys/class/power_supply/battery/charge_control_start_threshold
+    chown system system /sys/class/power_supply/battery/charge_control_end_threshold
+    chmod 0660 /sys/class/power_supply/battery/charge_control_end_threshold
     chown system system /sys/class/power_supply/battery/constant_charge_current
     chmod 0664 /sys/class/power_supply/battery/constant_charge_current

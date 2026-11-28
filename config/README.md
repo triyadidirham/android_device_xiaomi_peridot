@@ -11,7 +11,6 @@ PERIDOT_INCLUDE_XIAOMI_PARTS := true
 PERIDOT_INCLUDE_CHARGING_DAEMON := true
 PERIDOT_INCLUDE_LINEAGE_HEALTH := true
 PERIDOT_ENABLE_LINEAGE_HEALTH_CHARGING_CONTROL := true
-PERIDOT_ENABLE_LINEAGE_HEALTH_BYPASS := true
 PERIDOT_INCLUDE_MIUI_CAMERA := true
 PERIDOT_INCLUDE_GAMEBAR := false
 PERIDOT_INCLUDE_GAMESPACE := false
@@ -28,9 +27,12 @@ All switches default to `false`. The shipped `infinity_peridot` and
 - `PERIDOT_INCLUDE_LINEAGE_HEALTH`: installs the Lineage Health service and
   exposes the three fast-charge values.
 - `PERIDOT_ENABLE_LINEAGE_HEALTH_CHARGING_CONTROL`: enables Lineage Health
-  toggle/limit paths.
-- `PERIDOT_ENABLE_LINEAGE_HEALTH_BYPASS`: advertises bypass through Lineage
-  Health when charging control is enabled.
+  charge limits using the battery start/end thresholds and exposes
+  `charging_control_enable_path` as `/sys/class/qcom-battery/charge_control_en`
+  for the matching HAL gate implementation. Health toggle and bypass are
+  explicitly disabled; XiaomiParts retains exclusive rootless bypass control.
+  The path configuration alone does not make an unpatched HAL drive the gate.
+  Deadline/schedule support is not changed by this integration.
 - `PERIDOT_INCLUDE_MIUI_CAMERA`: inherits the MiuiCamera product fragment when
   its repository exists.
 - `PERIDOT_INCLUDE_GAMEBAR`: inherits the external GameBar product fragment.

@@ -13,3 +13,5 @@ set_prop(vendor_init, vendor_qcc_prop)
 set_prop(vendor_init, vendor_camera_prop)
 set_prop(vendor_init, vendor_fp_prop)
 set_prop(vendor_init, vendor_fp_info_prop)
+
+allow init vendor_sysfs_charge_control:file setattr;

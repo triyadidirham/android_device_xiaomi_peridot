@@ -610,4 +610,7 @@ subsystem mem_buf_vm
 /sys/class/qcom-battery                                 fastcharge_enable               0660    system  system
 /sys/class/qcom-battery                                 bypass_charging_enable           0664    system  system
 /sys/class/qcom-battery                                 bypass_charging_mode             0664    system  system
+/sys/class/qcom-battery                                 charge_control_en                0660    system  system
+/sys/class/power_supply/battery                         charge_control_start_threshold  0660    system  system
+/sys/class/power_supply/battery                         charge_control_end_threshold    0660    system  system
 /sys/class/power_supply/battery                         constant_charge_current         0664    system  system
