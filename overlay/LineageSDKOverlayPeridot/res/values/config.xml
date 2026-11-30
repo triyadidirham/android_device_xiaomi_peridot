@@ -11,4 +11,6 @@
         <item>restart_fastboot</item>
         <item>restart_bootloader</item>
     </string-array>
+    <!-- AUTO/MANUAL use only the verified charge-limit backend, not bypass. -->
+    <bool name="config_chargingControlScheduleWithLimit">true</bool>
 </resources>

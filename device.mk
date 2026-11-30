@@ -270,18 +270,14 @@ PRODUCT_PACKAGES += \
     vendor.lineage.health-service.default
 
 ifeq ($(PERIDOT_ENABLE_LINEAGE_HEALTH_CHARGING_CONTROL),true)
-$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/qcom-battery/bypass_charging_enable)
-$(call soong_config_set,lineage_health,charging_control_charging_enabled,0)
-$(call soong_config_set,lineage_health,charging_control_charging_disabled,1)
+# The Health HAL owns charge thresholds; XiaomiParts alone owns bypass.
+# Keep this gate path in the device contract for the matching HAL integration.
+$(call soong_config_set,lineage_health,charging_control_enable_path,/sys/class/qcom-battery/charge_control_en)
 $(call soong_config_set,lineage_health,charging_control_limit_start_path,/sys/class/power_supply/battery/charge_control_start_threshold)
 $(call soong_config_set,lineage_health,charging_control_limit_stop_path,/sys/class/power_supply/battery/charge_control_end_threshold)
 $(call soong_config_set_bool,lineage_health,charging_control_supports_limit,true)
-$(call soong_config_set_bool,lineage_health,charging_control_supports_toggle,true)
-ifeq ($(PERIDOT_ENABLE_LINEAGE_HEALTH_BYPASS),true)
-$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,true)
-else
+$(call soong_config_set_bool,lineage_health,charging_control_supports_toggle,false)
 $(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
-endif
 else
 $(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
 $(call soong_config_set_bool,lineage_health,charging_control_supports_limit,false)

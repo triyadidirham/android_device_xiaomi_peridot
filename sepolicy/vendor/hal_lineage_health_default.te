@@ -1,0 +1,2 @@
+# Only the charge-limit gate and thresholds are writable through this type.
+allow hal_lineage_health_default vendor_sysfs_charge_control:file { getattr open read write };
